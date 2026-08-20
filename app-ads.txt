@@ -1,11 +1,14 @@
-# app-ads.txt  —  https://yourdomain.example/app-ads.txt
+# app-ads.txt  —  https://arjunsid07.github.io/app-ads.txt
 #
-# Host this file at the ROOT of the domain you list as "Website" in your
-# Play Store listing. AdMob crawls it to confirm you are an authorised
-# seller of your app's ad inventory. Without it, many advertisers will
-# not bid on your impressions, which directly lowers fill rate and eCPM.
+# Declares AdMob as an authorised seller of this app's ad inventory.
+# Must live at the ROOT of the domain listed as "Website" in the Play
+# Store listing. Without it, many advertisers will not bid, which
+# directly lowers fill rate and eCPM.
 #
-# Replace pub-0000000000000000 with your own AdMob publisher ID
-# (AdMob console > Settings > Account information).
+# Publisher ID below is taken from the AdMob App ID
+# ca-app-pub-9742372710961241~4173975840
+#
+# AdMob only crawls this once the app is published and linked to its
+# Play listing, so it stays "not found" until then. That is expected.
 
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-9742372710961241, DIRECT, f08c47fec0942fa0
