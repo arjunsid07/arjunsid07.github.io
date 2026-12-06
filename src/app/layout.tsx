@@ -1,11 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const sora = Sora({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display-src", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-body-src", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
+// Self-hosted variable fonts (OFL-1.1, from Fontsource) so builds never
+// depend on fetching from Google Fonts.
+// Sora uses static weights: the variable file's overlapping contours show up in the outlined (text-stroke) headings.
+const sora = localFont({
+  src: [
+    { path: "../assets/fonts/sora-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../assets/fonts/sora-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../assets/fonts/sora-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../assets/fonts/sora-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-display-src",
+  display: "swap",
+});
+const inter = localFont({ src: "../assets/fonts/inter-latin-wght-normal.woff2", weight: "100 900", variable: "--font-body-src", display: "swap" });
+const mono = localFont({ src: "../assets/fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   title: `${profile.name} · ${profile.role}`,
