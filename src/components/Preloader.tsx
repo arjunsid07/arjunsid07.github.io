@@ -105,9 +105,16 @@ export default function Preloader() {
       <div className="relative z-10 flex flex-col items-center px-4 text-center">
         <p className="pl-meta mb-6 font-mono text-[11px] uppercase tracking-[0.4em] text-muted">Launch sequence · ARJUN-01</p>
         <h1 className="overflow-hidden font-display text-[13vw] font-extrabold leading-none tracking-tight sm:text-[min(9vw,16svh)] lg:text-[min(6rem,16svh)]">
-          {word.split("").map((c, i) => (
-            <span key={i} className="pl-char inline-block" style={{ whiteSpace: "pre" }}>
-              {c === " " ? " " : c}
+          {/* Letters are grouped per word so a narrow screen wraps between
+              words ("ARJUN / SIDANA"), never in the middle of one. */}
+          {word.split(" ").map((w, wi) => (
+            <span key={wi}>
+              {wi > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {w.split("").map((c, i) => (
+                  <span key={i} className="pl-char inline-block">{c}</span>
+                ))}
+              </span>
             </span>
           ))}
         </h1>
@@ -126,7 +133,7 @@ export default function Preloader() {
           <span className="text-gradient">%</span>
         </div>
       </div>
-      <div className="pl-meta absolute bottom-8 left-6 font-mono text-[11px] uppercase tracking-[0.3em] text-muted sm:left-10">
+      <div className="pl-meta absolute bottom-8 left-6 max-[480px]:hidden font-mono text-[11px] uppercase tracking-[0.3em] text-muted sm:left-10">
         Noida · India
       </div>
     </div>
