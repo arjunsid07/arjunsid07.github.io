@@ -30,9 +30,9 @@ function parsePeriod(period?: string) {
   return { start: a.getTime(), months: Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth()) };
 }
 
-// Oldest first; engagements without dates go last until they're filled in
-function chronological(job: Job) {
-  return [...job.engagements].sort((a, b) => (parsePeriod(a.period)?.start ?? Infinity) - (parsePeriod(b.period)?.start ?? Infinity));
+// Latest first; an engagement without dates is treated as the newest
+function latestFirst(job: Job) {
+  return [...job.engagements].sort((a, b) => (parsePeriod(b.period)?.start ?? Infinity) - (parsePeriod(a.period)?.start ?? Infinity));
 }
 
 const PLANET_COLORS = ["#F472B6", "#34D399", "#60A5FA", "#FBBF24", "#F87171"];
@@ -209,7 +209,7 @@ function Dossier({ e, k, job, color, total }: { e: Engagement; k: number; job: J
 
 function System({ job, index }: { job: Job; index: number }) {
   const root = useRef<HTMLDivElement>(null);
-  const items = useMemo(() => chronological(job), [job]);
+  const items = useMemo(() => latestFirst(job), [job]);
   const [active, setActive] = useState(0);
   const { scrollTo } = useApp();
 
@@ -285,7 +285,7 @@ function Hyperspace({ year }: { year: string }) {
 }
 
 export default function Experience() {
-  const systems = [...experience].reverse(); // oldest first
+  const systems = experience; // latest first, as in profile.ts
   return (
     <section id="experience" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-40">
       <SectionHeading index="03" eyebrow="Mission log" title="The journey so far" />
@@ -294,7 +294,8 @@ export default function Experience() {
       </p>
       {systems.map((job, i) => (
         <div key={job.company}>
-          {i > 0 && <Hyperspace year={job.period.split(" — ")[0]} />}
+          {/* the jump happened when the newer system (above) began */}
+          {i > 0 && <Hyperspace year={systems[i - 1].period.split(" — ")[0]} />}
           <System job={job} index={i} />
         </div>
       ))}
